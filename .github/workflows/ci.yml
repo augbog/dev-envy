@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: '0 9 * * 1' # weekly, to catch upstream installers changing
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }} # avoids GitHub API rate limits
+    steps:
+      - uses: actions/checkout@v7
+      - if: runner.os == 'Linux'
+        run: shellcheck install.sh
+      - name: Install
+        run: ./install.sh
+      - name: Install again (must be safe to re-run)
+        run: ./install.sh
+      - name: Verify
+        run: ./test/verify.zsh

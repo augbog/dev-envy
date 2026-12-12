@@ -1,89 +1,60 @@
-dev-envy
-========
+# dev-envy
 
-The ultimate development environment? A list of things that optimize your work flow including bash scripts, Sublime plugins, etc.
+Sets up a Mac or Debian/Ubuntu machine for development with one command:
 
-Don't know markup? Here you go: <a href="https://help.github.com/articles/writing-on-github/" target="_blank">Markup on Github</a>
-
-## Files
-`.bash_profile` Edit your `~/.bash_profile` to get access to terminal commands.
-
-`.editorconfig` Put at the root of project folder and use in conjunction with Sublime EditorConfig
-
-`.csscomb.json` Put at the root of project folder and use in conjunction with [csscomb](http://csscomb.com/)
-
-`.eslintrc` I opt for [Airbnb's JavaScript style guide](https://github.com/airbnb/javascript)
-
-## Sublime Text
-
-* <a href="https://github.com/sergeche/emmet-sublime" target="_blank">Emmet.io</a>
-  * Generate HTML markup with CSS Selector syntax
-  * <a href="http://docs.emmet.io/" target="_blank">Documentation</a>
-
-* <a href="https://sublime.wbond.net/packages/TodoReview" target="_blank">ToDoReview</a>
-  * Creates a list of all TODOs in certain files, folders, projects and takes you directly to them
-  * Allows you to right-click in Project pane to only look at TODOs of specific project
-  * Supports priorities and allows you to sort TODOs by just adding (1) or (2)
-  * Exclude .git and node_modules folder
-
-* <a href="https://github.com/Monnoroch/ColorHighlighter" target="_blank">Color Highlighter</a>
-  * When highlighting HEX and RGB values, in CSS, color of highlighter will match color
-
-* <a href="http://equinusocio.github.io/material-theme/" target="_blank">Material-Theme</a>
-  * Material Design theme for Sublime
-
-## Atom
-
-Please see `atom-packages.txt` for packages. If you have installed CLI commands for Atom
-and are able to use `apm`, you can do `apm install --packages-file atom-packages.txt` to
-install them.
-
-## Vim
-
-```
-Plugin 'airblade/vim-gitgutter'
-Plugin 'bling/vim-airline'
-Plugin 'editorconfig/editorconfig-vim'
-Plugin 'godlygeek/tabular'
-Plugin 'moll/vim-node'
-Plugin 'scrooloose/nerdtree'
-Plugin 'tomtom/tcomment_vim'
-Plugin 'wincent/command-t'
-Plugin 'mkitt/tabline.vim'
-Bundle 'majutsushi/tagbar'
-Bundle 'Valloric/YouCompleteMe'
-Bundle 'jelera/vim-javascript-syntax'
-Bundle 'scrooloose/syntastic'
+```bash
+curl -fsSL https://raw.githubusercontent.com/augbog/dev-envy/master/install.sh | bash
 ```
 
-Note: You should alias your `vim` to [MacVim](https://github.com/macvim-dev/macvim) because YouCompleteMe only works for higher versions. You will also need to recompile the [YCM plugin which they mention in their README](https://github.com/Valloric/YouCompleteMe).
+Nearly everything comes from [Homebrew](https://brew.sh), on both systems. It's safe to re-run, and skips what's already installed. Don't run it with `sudo`; it asks for your password if it needs it.
 
-`command-t` also requires you to compile the plugin before you can actually use it. You can find how to under [Compiling Command-T in the help](https://github.com/wincent/command-t/blob/master/doc/command-t.txt) information.
+## What you get
 
-## CLI tools
+| | |
+|---|---|
+| Shell | zsh, [oh-my-zsh](https://ohmyz.sh), git and directory aliases |
+| Node | Node LTS with npm, switched per project by [mise](https://mise.jdx.dev) |
+| Python | Python 3.14 with pip, with versions and virtualenvs managed by [pyenv](https://github.com/pyenv/pyenv) |
+| CLI tools | `gh`, `jq`, `rg`, `fd`, `fzf` |
+| AI agents | [Claude Code](https://code.claude.com/docs), [Codex](https://github.com/openai/codex) |
+| Skills, for both agents | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [ponytail](https://github.com/DietrichGebert/ponytail) |
 
-Miscellaneous tools that are useful to have in the command line
+## Afterwards
 
-One line install
+Open a new terminal, then:
 
+1. `gh auth login`
+2. `claude`, and sign in
+3. `codex`, and sign in. Then run `/hooks` and trust Ponytail's hooks.
+
+## Changing things
+
+The script clones this repo to `~/.dev-envy` and links to the files there.
+
+- **Tools:** [`Brewfile`](Brewfile). Update them all with `brew upgrade`, including Claude Code and Codex.
+- **Default Node version:** [`config/mise.toml`](config/mise.toml)
+- **Shell and aliases:** [`config/zshrc.zsh`](config/zshrc.zsh), loaded by one line at the end of `~/.zshrc`
+- **Default Python version and agent skills:** [`install.sh`](install.sh)
+
+## Per project
+
+```bash
+mise use node@24                  # pin Node; existing .nvmrc files work too
+pyenv virtualenv 3.14 my-project  # create a virtualenv
+pyenv local my-project            # activate it whenever you're in this folder
 ```
-brew install trash jq
-```
 
-## NPM tools
+Only actively maintained tools belong here. Volta, for example, is [unmaintained](https://github.com/volta-cli/volta/issues/2080), so this uses mise.
 
-Miscellaneous npm packages that are useful to have
+## Testing
 
-One line install
+`test/verify.zsh` checks an installed machine. CI runs the install twice on Ubuntu and macOS, then verifies it.
 
-```
-npm install -g node-inspector eslint nvm grunt-cli
-```
+## Roadmap
 
-## Chrome extensions
+- [x] CLI setup
+- [ ] Git config and other dotfiles
+- [ ] Editor setup
+- [ ] React app template
 
-Development
-* <a href="https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi" target="_blank">React Developer Tools</a>
-Design
-* <a href="https://chrome.google.com/webstore/detail/whatfont/jabopobgcpjmedljpbcaablpmlmfcogm/related?hl=en" target="_blank">WhatFont</a>
-* <a href="https://chrome.google.com/webstore/detail/dimensions/baocaagndhipibgklemoalmkljaimfdj?hl=en" target="_blank">Dimensions</a>
+`.bash_profile`, `.gitconfig`, `.vimrc` and `vscode-settings.json` are from the old setup. The script doesn't use them.

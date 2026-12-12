@@ -1,0 +1,7 @@
+# Default Node version, linked to ~/.config/mise/conf.d/dev-envy.toml by install.sh.
+# A project's own mise.toml or .nvmrc overrides it. Everything else is in the Brewfile.
+[tools]
+node = "lts"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"] # read .nvmrc and .node-version
