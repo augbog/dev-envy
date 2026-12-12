@@ -4,7 +4,7 @@ fail=0
 brewfile=${0:A:h:h}/Brewfile
 check() { if eval "$2" >/dev/null 2>&1; then echo "ok    $1"; else echo "FAIL  $1"; fail=1; fi }
 
-for c in git brew mise node npm pyenv python3 pip3 gh jq rg fd fzf claude codex; do
+for c in git brew mise node npm pyenv python3 pip3 gh jq rg fd fzf claude codex herdr; do
   check "$c runs" "$c --version"
 done
 check "node comes from mise"   '[[ $(whence -p node) == *mise* ]]'

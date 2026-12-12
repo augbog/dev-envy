@@ -19,6 +19,9 @@ if OS.mac? # libraries pyenv needs to build Python; install.sh uses apt for thes
   brew "zstd"
 end
 
+# Keeps agent terminals running in the background, and shows which need you
+brew "herdr"
+
 # AI agents, unless their own installers already put them in ~/.local/bin
 cask "claude-code" unless File.exist?(File.expand_path("~/.local/bin/claude"))
 cask "codex" unless File.exist?(File.expand_path("~/.local/bin/codex"))

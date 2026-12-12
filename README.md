@@ -17,6 +17,7 @@ Nearly everything comes from [Homebrew](https://brew.sh), on both systems. It's 
 | Python | Python 3.14 with pip, with versions and virtualenvs managed by [pyenv](https://github.com/pyenv/pyenv) |
 | CLI tools | `gh`, `jq`, `rg`, `fd`, `fzf` |
 | AI agents | [Claude Code](https://code.claude.com/docs), [Codex](https://github.com/openai/codex) |
+| Agent terminals | [herdr](https://herdr.dev) |
 | Skills, for both agents | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [ponytail](https://github.com/DietrichGebert/ponytail) |
 
 ## Afterwards
